@@ -710,3 +710,17 @@
 :root:not(.light) .glow-light-only {
   display: none;
 }
+
+:root.light .dark-only-logo,
+:root:not(.light) .light-only-logo {
+  display: none !important;
+}
+
+:root.light .tcs-badge-bg {
+  background-color: #ffffff !important;
+  border-color: rgba(228, 228, 231, 0.9) !important;
+}
+:root:not(.light) .tcs-badge-bg {
+  background-color: #101735 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
