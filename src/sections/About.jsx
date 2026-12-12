@@ -1,49 +1,84 @@
-import { Code2, Brain, Users, BookOpen, Lightbulb } from 'lucide-react';
+import { Code2, Brain, Database, BookOpen } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import SectionHeader from './SectionHeader';
 
-const traits = [
-  { icon: Code2, title: 'Full-Stack Developer', desc: 'Experienced in building scalable web applications using React, Node.js, and MongoDB.' },
-  { icon: Brain, title: 'Problem Solver', desc: 'Strong analytical skills with a passion for solving complex coding challenges and optimizing performance.' },
-  { icon: Users, title: 'Collaboration', desc: 'Excellent team player with experience working in agile environments and collaborating with cross-functional teams.' },
-  { icon: BookOpen, title: 'Continuous Learner', desc: 'Committed to staying up-to-date with the latest technologies and continuously improving my skills.' },
-  { icon: Lightbulb, title: 'Innovative Thinker', desc: 'Creative problem-solving mindset with a focus on delivering innovative solutions.' },
+const highlights = [
+  {
+    icon: Code2,
+    title: 'Full-Stack Applications',
+    desc: 'Building responsive frontends with React and Next.js backed by Node.js, Express, and Django APIs.',
+  },
+  {
+    icon: Database,
+    title: 'Data & API Integration',
+    desc: 'Working with MySQL, MongoDB, and Cloud Firestore alongside external media and nutrition APIs.',
+  },
+  {
+    icon: Brain,
+    title: 'Applied AI & ML',
+    desc: 'Applying convolutional neural networks with TensorFlow and AI-assisted workflows in practical web apps.',
+  },
+  {
+    icon: BookOpen,
+    title: 'Learning by Building',
+    desc: 'Picking up new tools and engineering patterns by shipping real projects, debugging edge cases, and iterating.',
+  },
 ];
 
 export const About = () => {
   return (
-    <section id="about" className="relative z-10">
-      <div className="container mx-auto px-6">
-        <SectionHeader label="About Me" title="Building the Future One component at a time." />
-    
-        <div className="grid lg:grid-cols-2 gap-8 mb-12 md:mb-16 items-center">
-          <ScrollReveal>
-            <div className="space-y-6 text-muted-foreground leading-relaxed text-base md:text-lg">
+    <section id="about" className="relative z-10 section-padding">
+      <div className="container mx-auto px-6 max-w-6xl">
+        <SectionHeader label="About Me" title="How I Build & Learn." />
+
+        <div className="grid lg:grid-cols-12 gap-8 mb-12 md:mb-14 items-start">
+          <ScrollReveal className="lg:col-span-7">
+            <div className="space-y-5 text-muted-foreground leading-relaxed text-base md:text-lg">
               <p>
-                I'm a Computer Science graduate who simply enjoys building and learning. I started coding out of curiosity and gradually developed an interest in solving logical problems and creating structured solutions. I like working on projects where I can experiment, improve, and understand the reasoning behind every line of code.
+                I have a background in Computer Engineering — starting with a Diploma in Computer Engineering and completing my B.Tech in Computer Engineering with Honors in Artificial Intelligence and Machine Learning. That progression gave me a solid grounding in core programming, data structures, and how software systems fit together end to end.
               </p>
               <p>
-                Apart from academics, I've explored competitive programming, small automation ideas, and web-based projects. I prefer keeping things simple, clean, and efficient rather than overcomplicating solutions.
+                Most of what I know comes from building practical applications rather than just reading about them. Over the past few years, I have worked on full-stack projects using React, Next.js, Node.js, relational and NoSQL databases like MySQL, MongoDB, and Firestore, as well as applied AI/ML tools with Python and TensorFlow.
+              </p>
+              <p>
+                I like keeping code straightforward, readable, and maintainable — whether that means refactoring components during an internship, structuring clean API integrations, or picking up a new technology to solve a problem I ran into on a project.
               </p>
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={0.15}>
-            <div className="glass-card p-6 md:p-8 rounded-2xl">
-              <p className="text-foreground italic leading-relaxed text-base md:text-lg">
-                "My mission is to build innovative and user-friendly applications that make a positive impact on people's lives. I am always eager to take on new challenges and collaborate with others to create something truly remarkable. Let's connect and see how we can work together to bring your ideas to life!"
+          <ScrollReveal delay={0.15} className="lg:col-span-5">
+            <div className="glass-card p-6 md:p-7 rounded-2xl space-y-4">
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-primary">
+                Engineering Approach
               </p>
+              <p className="text-foreground leading-relaxed text-base md:text-lg font-medium">
+                Start with a real problem, build a working version early, and refine the architecture as the requirements become clearer.
+              </p>
+              <div className="pt-3 border-t border-border/40 space-y-2.5 text-sm text-muted-foreground">
+                <div className="flex items-center justify-between gap-4">
+                  <span>Focus</span>
+                  <span className="text-foreground font-medium text-right">Full-Stack & Applied AI</span>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <span>Background</span>
+                  <span className="text-foreground font-medium text-right">B.Tech Computer Engineering</span>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <span>Location</span>
+                  <span className="text-foreground font-medium text-right">Mumbai, India</span>
+                </div>
+              </div>
             </div>
           </ScrollReveal>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-          {traits.map((trait, i) => (
-            <ScrollReveal key={trait.title} delay={i * 0.1}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+          {highlights.map((item, i) => (
+            <ScrollReveal key={item.title} delay={i * 0.08}>
               <div className="glass-card p-5 md:p-6 rounded-2xl h-full group">
-                <trait.icon className="w-8 h-8 text-primary mb-4 transition-transform duration-300 group-hover:scale-110" />
-                <h3 className="text-base md:text-lg font-semibold mb-2">{trait.title}</h3>
-                <p className="text-sm text-muted-foreground">{trait.desc}</p>
+                <item.icon className="w-7 h-7 text-primary mb-4 transition-transform duration-300 group-hover:scale-110" />
+                <h3 className="text-base md:text-lg font-semibold mb-2 text-foreground">{item.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
               </div>
             </ScrollReveal>
           ))}
@@ -51,6 +86,6 @@ export const About = () => {
       </div>
     </section>
   );
-}
+};
 
-export default About
+export default About;

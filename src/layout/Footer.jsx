@@ -41,7 +41,7 @@ export const Footer = () => {
                                 Mamoon Siddiqui <span className="text-primary">.</span>
                             </motion.a>
                             <p className="text-xs md:text-sm text-muted-foreground mt-1.5">
-                                Full Stack Developer | Problem Solver
+                                Computer Engineer | Software Developer
                             </p>
                             <div className="flex items-center gap-2 mt-3 justify-center md:justify-start">
                                 <Rocket className="w-3.5 h-3.5 text-primary animate-bounce" />

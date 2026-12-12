@@ -11,15 +11,15 @@ const LogoBadge = memo(({ logo, logoLight, logoDark, alt, badgeClass = "bg-white
 
   if (error || !primarySrc) {
     return (
-      <div className="w-7.5 h-7.5 sm:w-8 sm:h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
-        <Briefcase className="w-3.5 h-3.5 text-primary" />
+      <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+        <Briefcase className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
       </div>
     );
   }
 
   return (
     <div
-      className={`w-7.5 h-7.5 sm:w-8 sm:h-8 shrink-0 rounded-lg ${badgeClass} border border-border/50 shadow-xs p-0.5 flex items-center justify-center overflow-hidden transition-all duration-300 group-hover:border-primary/50 group-hover:scale-105`}
+      className={`h-8 sm:h-8.5 w-auto min-w-8 max-w-22 shrink-0 rounded-lg ${badgeClass} border border-border/50 shadow-xs p-0.5 px-1 flex items-center justify-center overflow-hidden transition-all duration-300 group-hover:border-primary/50 group-hover:scale-105`}
     >
       {isDualTheme ? (
         <>
@@ -27,15 +27,17 @@ const LogoBadge = memo(({ logo, logoLight, logoDark, alt, badgeClass = "bg-white
             src={logoDark}
             alt={alt}
             loading="lazy"
+            decoding="async"
             onError={() => setError(true)}
-            className="w-full h-full object-contain dark-only-logo"
+            className="h-full w-auto max-w-20 object-contain dark-only-logo"
           />
           <img
             src={logoLight}
             alt={alt}
             loading="lazy"
+            decoding="async"
             onError={() => setError(true)}
-            className="w-full h-full object-contain light-only-logo"
+            className="h-full w-auto max-w-20 object-contain light-only-logo"
           />
         </>
       ) : (
@@ -43,8 +45,9 @@ const LogoBadge = memo(({ logo, logoLight, logoDark, alt, badgeClass = "bg-white
           src={primarySrc}
           alt={alt}
           loading="lazy"
+          decoding="async"
           onError={() => setError(true)}
-          className="w-full h-full object-contain"
+          className="h-full w-auto max-w-20 object-contain"
         />
       )}
     </div>
@@ -56,9 +59,9 @@ const experiences = [
     period: 'October 2026 - Present',
     title: 'System Engineer',
     company: 'Tata Consultancy Services (TCS)',
-    logo: "/logos/tcs.png",
+    logo: '/logos/tcs.png',
     badgeClass: 'bg-white',
-    desc: 'Currently working as a System Engineer contributing to enterprise software systems, scalable architecture, and engineering solutions. Collaborating with cross-functional teams to design, develop, test, and maintain robust applications adhering to industry best practices and modern development standards.',
+    desc: 'Working as a System Engineer contributing to enterprise software systems, application maintenance, and engineering workflows. Collaborating with cross-functional teams to design, develop, test, and maintain reliable software solutions.',
     tags: ['Java', 'System Engineering', 'Software Engineering', 'Enterprise Solutions', 'Full Stack Development', 'Git'],
   },
   {
@@ -67,8 +70,8 @@ const experiences = [
     company: 'HomeFirst Finance Company (HFFC)',
     logo: '/logos/hffc.jpg',
     badgeClass: 'bg-white',
-    desc: 'Worked on building and improving web applications using React and TypeScript, with a primary focus on frontend development. Contributed to document processing tools, internal dashboards, and financial applications by building new features, improving existing user interfaces, and refactoring complex components into cleaner and more maintainable code. Worked with APIs, application state, and AI-powered features to create smooth and reliable user experiences. Also collaborated on Python and Django backend projects, where I contributed through code reviews, debugging, refactoring, and improving existing code.',
-    tags: ['React', 'TypeScript', 'Python', 'Django', 'Tailwind CSS', 'TanStack Query', 'Vite', 'shadcn/ui', 'Recharts', 'REST APIs', 'Git', 'AI Tools'],
+    desc: 'Worked on building and improving web applications using React and TypeScript, with a primary focus on frontend development. Contributed to document processing tools, internal dashboards, and financial applications by building new features, improving existing user interfaces, and refactoring complex components into cleaner and more maintainable code. Worked with APIs, application state, and AI-powered features to create smooth user experiences, and collaborated on Python and Django backend projects through code reviews, debugging, and refactoring.',
+    tags: ['React', 'TypeScript', 'Python', 'Django', 'Tailwind CSS', 'TanStack Query', 'Vite', 'shadcn/ui', 'Recharts', 'REST APIs', 'Git'],
   },
   {
     period: 'June 2022 - August 2022',
@@ -76,7 +79,7 @@ const experiences = [
     company: 'SmartByte StudyLeague IT Solutions',
     logo: '/logos/smartbyte.webp',
     badgeClass: 'bg-white',
-    desc: 'Worked on developing the frontend for a Fees Management System using HTML, CSS, and JavaScript. Contributed to building user interfaces and implementing features for managing fee-related workflows and data. Collaborated closely with the PHP backend team to integrate frontend functionality with backend APIs and ensure the system worked smoothly. Also worked on improving existing features, fixing issues, and creating a responsive and user-friendly experience.',
+    desc: 'Developed the frontend for a Fees Management System using HTML, CSS, and JavaScript. Built user interfaces and workflows for fee management, collaborated with the PHP backend team to integrate frontend views with backend APIs, resolved UI bugs, and improved responsiveness.',
     tags: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
   },
 ];
@@ -85,9 +88,9 @@ export const Experience = () => {
   return (
     <section id="experience" className="relative z-10 section-padding">
       <div className="container mx-auto px-4 max-w-5xl">
-        <SectionHeader label="Career Journey" title="Experience that Speaks" />
+        <SectionHeader label="Career Journey" title="Work Experience" />
         <p className="text-center text-muted-foreground mb-8 md:mb-16 -mt-8 md:-mt-12 text-sm md:text-base max-w-2xl mx-auto">
-          I've had the privilege of working with diverse teams and technologies, contributing to impactful projects that drive innovation and deliver value to clients.
+          Software engineering and internship experience across enterprise systems, fintech web applications, and frontend development.
         </p>
 
         <div className="relative">
@@ -96,7 +99,7 @@ export const Experience = () => {
             const isLast = i === experiences.length - 1;
 
             return (
-              <div key={i} className="relative pb-10 md:pb-16 last:pb-0">
+              <div key={`${exp.company}-${exp.period}`} className="relative pb-10 md:pb-16 last:pb-0">
                 {/* Continuous Timeline Connector to next marker */}
                 {!isLast && (
                   <div
@@ -118,7 +121,6 @@ export const Experience = () => {
                 {/* Animated content row: Alternates on desktop, stacked on mobile */}
                 <ScrollReveal delay={i * 0.1}>
                   <div className={`relative flex flex-col md:flex-row items-start ${isEven ? '' : 'md:flex-row-reverse'}`}>
-                    
                     {/* Date Slot (Even: Left | Odd: Right on desktop. Mobile: Top) */}
                     <div
                       className={`w-full md:w-1/2 ${
@@ -132,7 +134,7 @@ export const Experience = () => {
 
                     {/* Card Slot (Even: Right | Odd: Left on desktop. Mobile: Below Date) */}
                     <div className={`w-full md:w-1/2 ${isEven ? 'md:pl-10' : 'md:pr-10'} pl-10 md:pl-0`}>
-                      <div className="glass-card p-5 md:p-6 rounded-2xl group transition-all duration-300">
+                      <article className="glass-card p-5 md:p-6 rounded-2xl group transition-all duration-300">
                         <h3 className="text-base md:text-lg font-semibold text-foreground mb-2 leading-snug">
                           {exp.title}
                         </h3>
@@ -164,9 +166,8 @@ export const Experience = () => {
                             </span>
                           ))}
                         </div>
-                      </div>
+                      </article>
                     </div>
-
                   </div>
                 </ScrollReveal>
               </div>

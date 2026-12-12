@@ -183,7 +183,7 @@ function App() {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
     },
-    [cursorX, cursorY, enableEffects]
+    [cursorX, cursorY]
   );
 
   useEffect(() => {

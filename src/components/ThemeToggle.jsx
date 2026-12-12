@@ -52,6 +52,7 @@ export const ThemeToggle = ({
                                 Accent Palette
                             </span>
                             <button
+                                type="button"
                                 onClick={onToggleShuffle}
                                 className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-semibold transition-all cursor-pointer ${
                                     themeColors?.isShuffle
@@ -71,6 +72,7 @@ export const ThemeToggle = ({
                                 const isSelected = activeIndex === idx;
                                 return (
                                     <button
+                                        type="button"
                                         key={item.name}
                                         onClick={() => onSelectColorIndex(idx)}
                                         title={item.name}
@@ -100,7 +102,9 @@ export const ThemeToggle = ({
             >
                 {/* Palette Popover Toggle Button */}
                 <button
+                    type="button"
                     onClick={() => setIsOpen((prev) => !prev)}
+                    aria-expanded={isOpen}
                     className="p-2.5 rounded-full hover:bg-primary/10 text-muted-foreground hover:text-primary transition-all duration-200 cursor-pointer"
                     aria-label="Customize accent colors"
                     title="Customize Theme Colors"
@@ -112,6 +116,7 @@ export const ThemeToggle = ({
 
                 {/* Dark / Light Mode Button */}
                 <button
+                    type="button"
                     onClick={toggle}
                     className="p-2.5 rounded-full hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-all duration-200 cursor-pointer"
                     aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}

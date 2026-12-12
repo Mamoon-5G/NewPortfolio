@@ -92,7 +92,7 @@ export const Navbar = () => {
                             : "bg-transparent border border-transparent"
                     }`}
                 >
-                    <nav className="w-full flex items-center justify-between">
+                    <nav aria-label="Main navigation" className="w-full flex items-center justify-between">
                         <motion.a
                             href="#hero"
                             onClick={(e) => handleScrollTo(e, "#hero")}
@@ -159,16 +159,19 @@ export const Navbar = () => {
                                 whileTap={{ scale: 0.95 }}
                                 className="cursor-pointer"
                             >
-                                <Button size="sm" className="hidden md:flex">
+                                <Button as="span" size="sm" className="hidden md:inline-flex">
                                     Let's Talk
                                 </Button>
                             </motion.a>
                         </div>
 
                         <motion.button
+                            type="button"
                             className="lg:hidden p-1.5 text-foreground hover:text-primary transition-colors duration-300 cursor-pointer"
                             onClick={() => setMobileMenu((prev) => !prev)}
                             whileTap={{ scale: 0.9 }}
+                            aria-expanded={isMobileMenu}
+                            aria-controls="mobile-navigation"
                             aria-label={isMobileMenu ? "Close menu" : "Open menu"}
                         >
                             {isMobileMenu ? (
@@ -183,6 +186,7 @@ export const Navbar = () => {
                 <AnimatePresence>
                     {isMobileMenu && (
                         <motion.div
+                            id="mobile-navigation"
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
@@ -225,7 +229,7 @@ export const Navbar = () => {
                                         onClick={(e) => handleScrollTo(e, "#contact")}
                                         className="flex-1 cursor-pointer"
                                     >
-                                        <Button className="w-full">
+                                        <Button as="span" className="w-full">
                                             Let's Talk
                                         </Button>
                                     </a>
@@ -236,7 +240,7 @@ export const Navbar = () => {
                                         onClick={() => setMobileMenu(false)}
                                         className="flex-1 cursor-pointer"
                                     >
-                                        <Button variant="secondary" className="w-full">
+                                        <Button as="span" variant="secondary" className="w-full">
                                             CV <Download className="w-4 h-4 ml-2" />
                                         </Button>
                                     </a>

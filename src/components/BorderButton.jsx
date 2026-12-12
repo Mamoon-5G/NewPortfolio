@@ -1,9 +1,16 @@
 import { motion } from "framer-motion";
 
+const MOTION_ELEMENTS = {
+    button: motion.button,
+    a: motion.a,
+    span: motion.span,
+};
+
 export const BorderButton = ({ 
     children, 
     className = "",
     size = "default",
+    as = "button",
     ...props 
 }) => {
     const sizeClasses = {
@@ -12,9 +19,11 @@ export const BorderButton = ({
         lg: "px-8 py-4 text-lg"
     };
 
+    const Component = MOTION_ELEMENTS[as] || motion.button;
+
     return (
-        <motion.button
-            className={`relative bg-transparent border border-border text-foreground hover:border-primary hover:bg-primary/5 transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer group ${sizeClasses[size]} ${className}`}
+        <Component
+            className={`relative inline-flex items-center justify-center bg-transparent border border-border text-foreground hover:border-primary hover:bg-primary/5 transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer group ${sizeClasses[size]} ${className}`}
             whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
             {...props}
@@ -24,6 +33,7 @@ export const BorderButton = ({
                 viewBox="0 0 200 60"
                 preserveAspectRatio="none"
                 style={{ overflow: "visible" }}
+                aria-hidden="true"
             >
                 <path
                     d="M 30,1 A 29,29 0 0 0 1,30 L 1,30 A 29,29 0 0 0 30,59 L 170,59 A 29,29 0 0 0 199,30 L 199,30 A 29,29 0 0 0 170,1 Z"
@@ -40,8 +50,8 @@ export const BorderButton = ({
             <span className="relative z-10 flex items-center justify-center gap-2">
                 {children}
             </span>
-        </motion.button>
-    )
-}
+        </Component>
+    );
+};
 
 export default BorderButton;

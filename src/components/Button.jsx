@@ -1,13 +1,20 @@
 import { motion } from "framer-motion";
 
+const MOTION_ELEMENTS = {
+    button: motion.button,
+    a: motion.a,
+    span: motion.span,
+};
+
 export const Button = ({ 
     className = "", 
     size = "default", 
     variant = "primary",
+    as = "button",
     children,
     ...props 
 }) => {
-    const baseClasses = "relative overflow-hidden rounded-full font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer transition-all duration-300 flex items-center justify-center gap-2";
+    const baseClasses = "relative overflow-hidden rounded-full font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer transition-all duration-300 inline-flex items-center justify-center gap-2";
 
     const sizeClasses = {
         sm: "px-5 py-2.5 text-sm",
@@ -22,9 +29,10 @@ export const Button = ({
     };
 
     const classes = `${baseClasses} ${sizeClasses[size]} ${variantClasses[variant]} ${className}`;
+    const Component = MOTION_ELEMENTS[as] || motion.button;
 
     return (
-        <motion.button
+        <Component
             className={classes}
             whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
@@ -39,8 +47,8 @@ export const Button = ({
                 whileHover={{ translateX: "100%" }}
                 transition={{ duration: 0.6 }}
             />
-        </motion.button>
-    )
-}
+        </Component>
+    );
+};
 
 export default Button;
