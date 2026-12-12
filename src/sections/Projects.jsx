@@ -16,8 +16,7 @@ const featuredProject = {
         "Firebase Auth",
         "Cloud Firestore",
         "Tailwind CSS v4",
-        "Framer Motion",
-        "Zod"
+        "Framer Motion"
     ],
     highlights: [
         "Movies, TV series, anime & books tracking across Pending and Finished lists",
@@ -27,7 +26,7 @@ const featuredProject = {
     ],
     link: "https://watch-list-2.vercel.app/mamoon",
     github: "https://github.com/Mamoon-5G/watchList-2.0",
-    category: "Featured Full-Stack",
+    category: "Full Stack",
     color: "#8b5cf6",
     caseStudy: {
         problem:
@@ -42,19 +41,18 @@ const featuredProject = {
         ],
         architecture: [
             "Frontend: Next.js 16 (App Router & Server Components), React 19, TypeScript, Tailwind CSS v4, Framer Motion",
-            "Validation: React Hook Form paired with Zod schemas for consistent client and server input validation",
             "API Layer: Next.js API routes bridging external TMDB and Open Library media metadata requests",
             "Auth & Database: Firebase Authentication (email/password) and Cloud Firestore with real-time onSnapshot sync"
         ],
         challenges: [
             "Normalizing heterogeneous API responses: TMDB (film/TV/anime) and Open Library (books) use different schemas, identifiers, and cover URL formats, requiring a unified media item structure before writing to Firestore.",
             "Public/private access boundary: Configuring Firestore security rules so anyone can read public /username collections without authentication while restricting all writes to the authenticated account owner.",
-            "Keeping list updates responsive: Combining Firestore onSnapshot real-time listeners with validated form states so additions and status changes stay synchronized."
+            "Keeping list updates responsive: Combining Firestore onSnapshot real-time listeners with clean client state so additions and status changes stay synchronized."
         ],
         learned: [
             "Structuring Next.js App Router applications with Server Components and API routes around third-party APIs",
             "Designing Cloud Firestore data models and security rules for public read / authenticated write workflows",
-            "Enforcing end-to-end TypeScript types and Zod validation across React 19 forms"
+            "Maintaining type safety and reliable client/server interactions with TypeScript in React 19"
         ]
     }
 };
@@ -68,7 +66,7 @@ const secondaryProjects = [
         technologies: ["React", "Node.js", "Express", "ZXing", "OpenFoodFacts API", "AI Analysis"],
         link: "https://nutri-scanner-one.vercel.app/",
         github: "https://github.com/Mamoon-5G/NutriScan",
-        category: "Full Stack + AI",
+        category: "Full Stack",
         color: "#ec4899",
     },
     {
@@ -427,17 +425,17 @@ export const Projects = memo(() => {
                         variants={itemVariants}
                         className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto"
                     >
-                        Practical full-stack and applied AI applications built end to end, starting with my flagship media tracking platform.
+                        Practical full-stack and web applications built end to end, starting with Watchly.
                     </motion.p>
                 </motion.div>
 
-                {/* Tier 1: Flagship Featured Project (Watchly) */}
+                {/* Primary Project Spotlight (Watchly) */}
                 <motion.article
                     variants={itemVariants}
                     initial={prefersReducedMotion ? "visible" : "hidden"}
                     whileInView="visible"
                     viewport={{ once: true, margin: "-50px" }}
-                    className="glass-card border-primary/25 bg-surface/40 rounded-2xl overflow-hidden mb-10 group"
+                    className="glass-card border-primary/20 bg-surface/40 rounded-2xl overflow-hidden mb-10 group"
                 >
                     <div className="grid lg:grid-cols-12 items-stretch">
                         <div className="relative lg:col-span-5 overflow-hidden aspect-[16/10] lg:aspect-auto min-h-[240px]">
@@ -455,11 +453,6 @@ export const Projects = memo(() => {
                                 animate={{ opacity: watchlyImageLoaded ? 1 : 0 }}
                                 whileHover={prefersReducedMotion ? {} : { scale: 1.03 }}
                             />
-                            <div className="absolute top-4 left-4 flex items-center gap-2">
-                                <span className="px-3 py-1 text-[10px] uppercase font-bold tracking-widest rounded-full bg-primary text-primary-foreground shadow">
-                                    Flagship Project
-                                </span>
-                            </div>
                         </div>
 
                         <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">

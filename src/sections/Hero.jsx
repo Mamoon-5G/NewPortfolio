@@ -6,7 +6,7 @@ import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion
 const skills = [
     "JavaScript", "TypeScript", "Python", "Java", "C / C++", "HTML5", "CSS3",
     "React", "Next.js", "Tailwind CSS", "Node.js", "Express", "Django",
-    "Cloud Firestore", "MongoDB", "MySQL", "TensorFlow", "REST APIs", "Git", "GitHub"
+    "Cloud Firestore", "MongoDB", "MySQL", "REST APIs", "Git", "GitHub"
 ];
 
 const FloatingBadge = memo(({ children, delay, className }) => {
@@ -139,9 +139,9 @@ export const Hero = memo(() => {
                             >
                                 I enjoy turning practical ideas into working applications — from{" "}
                                 <span className="text-foreground font-medium underline underline-offset-8 decoration-primary/30">
-                                    full-stack web systems
+                                    full-stack web apps
                                 </span>{" "}
-                                to applied AI tools built to solve real-world problems.
+                                to reliable software built to solve real-world problems.
                             </motion.p>
                         </div>
 

@@ -1,5 +1,5 @@
 import { memo, useState, useCallback } from "react";
-import { Mail, Linkedin, Github, Send, MessageCircle, MapPin, Clock, Copy, Check, AlertCircle, Info } from "lucide-react";
+import { Mail, Linkedin, Github, Send, MessageCircle, MapPin, Clock, Copy, Check, AlertCircle } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 const CONTACT_EMAIL = "siddiquimamoon2004ms@gmail.com";
@@ -225,19 +225,6 @@ export const Contact = memo(() => {
                 >
                     <motion.div variants={itemVariants}>
                         <form onSubmit={handleSubmit} noValidate className="glass-card p-6 sm:p-8 rounded-2xl space-y-5">
-                            {!CONTACT_ENDPOINT && (
-                                <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-secondary/70 border border-border/60 text-xs sm:text-sm text-muted-foreground">
-                                    <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                                    <p>
-                                        This static site prepares an email directly in your mail app rather than submitting to a backend server. You can also{" "}
-                                        <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary underline underline-offset-4 font-medium">
-                                            email me directly
-                                        </a>
-                                        .
-                                    </p>
-                                </div>
-                            )}
-
                             <div className="space-y-2">
                                 <label htmlFor="contact-name" className="block text-sm font-medium text-foreground">
                                     Name
@@ -460,7 +447,7 @@ export const Contact = memo(() => {
                                 Open to Connecting
                             </p>
                             <p className="text-sm text-muted-foreground">
-                                Always happy to discuss software engineering, full-stack development, or applied AI projects.
+                                Always happy to discuss software engineering and full-stack web development.
                             </p>
                         </div>
                     </motion.div>

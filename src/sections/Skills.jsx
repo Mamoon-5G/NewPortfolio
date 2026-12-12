@@ -5,7 +5,6 @@ import {
     Layout,
     Server,
     Database,
-    Brain,
     Cloud,
     Sparkles,
     Layers,
@@ -30,37 +29,36 @@ const skillCategories = [
         title: "Programming Languages",
         icon: Code2,
         color: "#00d4ff",
-        skills: ["JavaScript", "TypeScript", "Python", "Java", "C / C++", "HTML5", "CSS3", "PHP"]
+        skills: ["JavaScript", "TypeScript", "Python", "Java", "C / C++", "PHP"],
+        spanClass: "lg:col-span-2"
     },
     {
         title: "Frontend Development",
         icon: Layout,
         color: "#3b82f6",
-        skills: ["React", "Next.js", "Tailwind CSS", "Framer Motion", "TanStack Query", "shadcn/ui", "Vite", "React Hook Form"]
+        skills: ["HTML5", "CSS3", "React", "Next.js", "Tailwind CSS", "Framer Motion", "TanStack Query", "shadcn/ui", "Vite"],
+        spanClass: "lg:col-span-2"
     },
     {
         title: "Backend Development",
         icon: Server,
         color: "#8b5cf6",
-        skills: ["Node.js", "Express", "Django", "REST APIs", "Streamlit", "Zod"]
+        skills: ["Node.js", "Express", "Django", "REST APIs", "Streamlit"],
+        spanClass: "lg:col-span-2"
     },
     {
         title: "Databases",
         icon: Database,
         color: "#10b981",
-        skills: ["Cloud Firestore", "MongoDB", "MySQL"]
-    },
-    {
-        title: "AI / Machine Learning",
-        icon: Brain,
-        color: "#ec4899",
-        skills: ["TensorFlow", "Keras", "Convolutional Neural Networks", "NumPy & PIL"]
+        skills: ["Cloud Firestore", "MongoDB", "MySQL"],
+        spanClass: "lg:col-span-3"
     },
     {
         title: "Cloud and Tools",
         icon: Cloud,
         color: "#f59e0b",
-        skills: ["Firebase Auth", "Vercel", "Git", "GitHub", "VS Code", "Chrome DevTools"]
+        skills: ["Firebase Auth", "Vercel", "Git", "GitHub", "VS Code", "Chrome DevTools"],
+        spanClass: "lg:col-span-3"
     }
 ];
 
@@ -100,7 +98,7 @@ const SkillCategoryCard = memo(({ category, index, prefersReducedMotion }) => {
             viewport={{ once: true, margin: "-30px" }}
             transition={{ delay: index * 0.05 }}
             whileHover={prefersReducedMotion ? {} : { y: -4 }}
-            className="glass-card p-6 h-full flex flex-col group"
+            className={`glass-card p-6 h-full flex flex-col group ${category.spanClass}`}
         >
             <div className="flex items-center gap-3.5 mb-5">
                 <div
@@ -153,8 +151,8 @@ export const Skills = memo(() => {
                     </motion.p>
                 </motion.div>
 
-                {/* 6 Core Engineering Categories */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                {/* 5 Core Engineering Categories */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 mb-8">
                     {skillCategories.map((category, index) => (
                         <SkillCategoryCard
                             key={category.title}

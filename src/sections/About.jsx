@@ -1,4 +1,4 @@
-import { Code2, Brain, Database, BookOpen } from 'lucide-react';
+import { Code2, Cpu, Database, BookOpen } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
 import SectionHeader from './SectionHeader';
 
@@ -11,17 +11,17 @@ const highlights = [
   {
     icon: Database,
     title: 'Data & API Integration',
-    desc: 'Working with MySQL, MongoDB, and Cloud Firestore alongside external media and nutrition APIs.',
+    desc: 'Working with MySQL, MongoDB, and Cloud Firestore alongside third-party media and product APIs.',
   },
   {
-    icon: Brain,
-    title: 'Applied AI & ML',
-    desc: 'Applying convolutional neural networks with TensorFlow and AI-assisted workflows in practical web apps.',
+    icon: Cpu,
+    title: 'Problem Solving',
+    desc: 'Breaking down real-world workflows and algorithmic challenges into clean, readable, and structured code.',
   },
   {
     icon: BookOpen,
     title: 'Learning by Building',
-    desc: 'Picking up new tools and engineering patterns by shipping real projects, debugging edge cases, and iterating.',
+    desc: 'Picking up new tools and engineering patterns by shipping working projects, debugging edge cases, and iterating.',
   },
 ];
 
@@ -35,10 +35,10 @@ export const About = () => {
           <ScrollReveal className="lg:col-span-7">
             <div className="space-y-5 text-muted-foreground leading-relaxed text-base md:text-lg">
               <p>
-                I have a background in Computer Engineering — starting with a Diploma in Computer Engineering and completing my B.Tech in Computer Engineering with Honors in Artificial Intelligence and Machine Learning. That progression gave me a solid grounding in core programming, data structures, and how software systems fit together end to end.
+                I have a background in Computer Engineering — starting with a Diploma in Computer Engineering and completing my B.Tech in Computer Engineering with Honors in Artificial Intelligence and Machine Learning. That progression gave me a solid grounding in programming, data structures, and how software systems fit together end to end.
               </p>
               <p>
-                Most of what I know comes from building practical applications rather than just reading about them. Over the past few years, I have worked on full-stack projects using React, Next.js, Node.js, relational and NoSQL databases like MySQL, MongoDB, and Firestore, as well as applied AI/ML tools with Python and TensorFlow.
+                Most of what I know comes from building practical applications rather than just reading about them. Over the past few years, I have built full-stack web projects using React, Next.js, Node.js, and databases like MySQL, MongoDB, and Cloud Firestore, while also exploring AI/ML concepts through academic coursework and small experiments.
               </p>
               <p>
                 I like keeping code straightforward, readable, and maintainable — whether that means refactoring components during an internship, structuring clean API integrations, or picking up a new technology to solve a problem I ran into on a project.
@@ -57,7 +57,7 @@ export const About = () => {
               <div className="pt-3 border-t border-border/40 space-y-2.5 text-sm text-muted-foreground">
                 <div className="flex items-center justify-between gap-4">
                   <span>Focus</span>
-                  <span className="text-foreground font-medium text-right">Full-Stack & Applied AI</span>
+                  <span className="text-foreground font-medium text-right">Full-Stack Web Development</span>
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <span>Background</span>
